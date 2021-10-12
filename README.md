@@ -169,14 +169,3 @@ Contributing
 
 Issues and PRs are welcome. Please follow Python type hints and the code style outlined in the repo.
 
-License
-
-MIT
-
-
-
-# tweak 3 at 2025-09-25 10:24:25
-
-# tweak 20 at 2025-09-25 10:24:33
-
-# tweak 3 at 2025-09-25 10:40:51
