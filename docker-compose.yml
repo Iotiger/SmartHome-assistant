@@ -1,0 +1,43 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    environment:
+      - JWT_SECRET=please-change-me
+      - MQTT_BROKER_URL=mqtt://mosquitto:1883
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/smarthome
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mosquitto
+      - postgres
+      - redis
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - mosquitto_data:/mosquitto/data
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=smarthome
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+volumes:
+  mosquitto_data:
+  pg_data:
+
+

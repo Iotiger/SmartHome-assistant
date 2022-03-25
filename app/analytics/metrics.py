@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Dict
+
+
+class InMemoryMetrics:
+    def __init__(self) -> None:
+        self.counters: Dict[str, int] = defaultdict(int)
+
+    def inc(self, key: str, value: int = 1) -> None:
+        self.counters[key] += value
+
+    def snapshot(self) -> Dict[str, int]:
+        return dict(self.counters)
+
+
+metrics = InMemoryMetrics()
+
+
